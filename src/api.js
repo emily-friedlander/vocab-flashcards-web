@@ -1,0 +1,27 @@
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
+async function request(path, options) {
+  const res = await fetch(`${API_URL}${path}`, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+  });
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error || `Request failed with status ${res.status}`);
+  }
+
+  if (res.status === 204) return null;
+  return res.json();
+}
+
+export function getWords() {
+  return request('/words');
+}
+
+export function addWord(word) {
+  return request('/words', {
+    method: 'POST',
+    body: JSON.stringify(word),
+  });
+}

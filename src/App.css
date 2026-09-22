@@ -1,0 +1,65 @@
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.add-word-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.add-word-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.add-word-form input,
+.add-word-form textarea {
+  font: inherit;
+  padding: 0.5rem;
+}
+
+.add-word-form button {
+  padding: 0.6rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.message {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.message.error {
+  color: #b00020;
+}
+
+.message.success {
+  color: #0a7d2c;
+}
+
+.word-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.word-list li {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.word-list .status {
+  float: right;
+  font-size: 0.75rem;
+  color: #666;
+}
