@@ -32,3 +32,10 @@ export function updateWord(id, updates) {
     body: JSON.stringify(updates),
   });
 }
+
+export function defineWord(term) {
+  return request('/define', {
+    method: 'POST',
+    body: JSON.stringify({ term }),
+  });
+}

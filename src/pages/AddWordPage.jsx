@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getWords, addWord } from '../api';
+import { getWords, addWord, defineWord } from '../api';
 
 const EMPTY_FORM = { term: '', definition: '', example: '' };
 
@@ -9,6 +9,7 @@ function AddWordPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [generating, setGenerating] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -28,6 +29,26 @@ function AddWordPage() {
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  async function handleGenerate() {
+    const term = form.term.trim();
+    if (!term) {
+      setError('Enter a term first.');
+      return;
+    }
+
+    setError('');
+    setSuccess(false);
+    try {
+      setGenerating(true);
+      const { definition, example } = await defineWord(term);
+      setForm((f) => ({ ...f, definition, example: example || '' }));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setGenerating(false);
+    }
   }
 
   async function handleSubmit(e) {
@@ -64,6 +85,9 @@ function AddWordPage() {
           Term
           <input name="term" value={form.term} onChange={handleChange} />
         </label>
+        <button type="button" className="generate-button" onClick={handleGenerate} disabled={generating}>
+          {generating ? 'Asking Claude…' : 'Generate with AI'}
+        </button>
         <label>
           Definition
           <textarea name="definition" value={form.definition} onChange={handleChange} />

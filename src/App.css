@@ -57,6 +57,16 @@
   cursor: pointer;
 }
 
+.generate-button {
+  align-self: flex-start;
+  background: none;
+  border: 1px solid #888;
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  color: inherit;
+}
+
 .message {
   margin: 0;
   font-size: 0.9rem;
