@@ -33,6 +33,12 @@ export function updateWord(id, updates) {
   });
 }
 
+export function deleteWord(id) {
+  return request(`/words/${id}`, {
+    method: 'DELETE',
+  });
+}
+
 export function defineWord(term) {
   return request('/define', {
     method: 'POST',

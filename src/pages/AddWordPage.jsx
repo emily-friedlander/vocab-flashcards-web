@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getWords, addWord, defineWord } from '../api';
+import { getWords, addWord, defineWord, deleteWord } from '../api';
 
 const EMPTY_FORM = { term: '', definition: '', example: '' };
 
@@ -10,6 +10,7 @@ function AddWordPage() {
   const [success, setSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [generating, setGenerating] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -48,6 +49,19 @@ function AddWordPage() {
       setError(err.message);
     } finally {
       setGenerating(false);
+    }
+  }
+
+  async function handleDelete(id) {
+    setError('');
+    try {
+      setDeletingId(id);
+      await deleteWord(id);
+      setWords((prev) => prev.filter((w) => w.id !== id));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -114,9 +128,19 @@ function AddWordPage() {
         <ul className="word-list">
           {words.map((word) => (
             <li key={word.id}>
-              <strong>{word.term}</strong> — {word.definition}
-              {word.example && <em> ({word.example})</em>}
-              <span className="status">{word.status}</span>
+              <div className="word-list-text">
+                <strong>{word.term}</strong> — {word.definition}
+                {word.example && <em> ({word.example})</em>}
+                <span className="status">{word.status}</span>
+              </div>
+              <button
+                type="button"
+                className="delete-button"
+                onClick={() => handleDelete(word.id)}
+                disabled={deletingId === word.id}
+              >
+                {deletingId === word.id ? 'Deleting…' : 'Delete'}
+              </button>
             </li>
           ))}
         </ul>

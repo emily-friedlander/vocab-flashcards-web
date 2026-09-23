@@ -121,7 +121,6 @@ function FlashcardsPage() {
           >
             <div className="flashcard-face flashcard-front">
               <span className="term">{currentWord.term}</span>
-              <span className="hint">Tap to reveal</span>
             </div>
             <div className="flashcard-face flashcard-back">
               <span className="definition">{currentWord.definition}</span>

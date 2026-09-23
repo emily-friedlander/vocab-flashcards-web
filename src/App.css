@@ -89,15 +89,34 @@
 }
 
 .word-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.5rem;
   border: 1px solid #ddd;
   border-radius: 4px;
+}
+
+.word-list-text {
+  flex: 1;
 }
 
 .word-list .status {
   float: right;
   font-size: 0.75rem;
   color: #666;
+}
+
+.delete-button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font-size: 0.85rem;
+  color: #b00020;
+  background: none;
+  border: 1px solid #b00020;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
 .page {
@@ -169,11 +188,6 @@
 
 .flashcard .example {
   font-style: italic;
-  color: #888;
-}
-
-.flashcard .hint {
-  font-size: 0.85rem;
   color: #888;
 }
 
