@@ -25,3 +25,10 @@ export function addWord(word) {
     body: JSON.stringify(word),
   });
 }
+
+export function updateWord(id, updates) {
+  return request(`/words/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(updates),
+  });
+}

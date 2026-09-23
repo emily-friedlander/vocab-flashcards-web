@@ -5,6 +5,32 @@
   font-family: system-ui, sans-serif;
 }
 
+.main-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.main-nav a {
+  flex: 1;
+  text-align: center;
+  padding: 0.75rem;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  color: inherit;
+}
+
+.main-nav a.active {
+  background: #333;
+  color: #fff;
+  border-color: #333;
+}
+
 .add-word-form {
   display: flex;
   flex-direction: column;
@@ -62,4 +88,140 @@
   float: right;
   font-size: 0.75rem;
   color: #666;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.include-known {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.progress {
+  text-align: center;
+  margin: 0;
+  color: #888;
+}
+
+.flashcard {
+  position: relative;
+  min-height: 260px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  transition: transform 0.4s;
+  text-align: center;
+}
+
+.flashcard-front {
+  transform: rotateY(0deg);
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+.flashcard.flipped .flashcard-front {
+  transform: rotateY(-180deg);
+}
+
+.flashcard.flipped .flashcard-back {
+  transform: rotateY(0deg);
+}
+
+.flashcard .term {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.flashcard .definition {
+  font-size: 1.25rem;
+}
+
+.flashcard .example {
+  font-style: italic;
+  color: #888;
+}
+
+.flashcard .hint {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.skip-button {
+  width: 100%;
+  min-height: 56px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mark-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.mark-buttons button {
+  flex: 1;
+  min-height: 56px;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: none;
+}
+
+.mark-buttons .learning {
+  background: #f0c419;
+  color: #1a1a1a;
+}
+
+.mark-buttons .known {
+  background: #2e9e4c;
+  color: #fff;
+}
+
+.empty-state {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+
+.empty-state button {
+  min-height: 48px;
+  padding: 0 1.5rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 8px;
+  background: #333;
+  color: #fff;
+  text-decoration: none;
 }
