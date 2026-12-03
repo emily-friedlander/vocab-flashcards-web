@@ -1,16 +1,58 @@
-# React + Vite
+# Vocab Flashcards
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A personal vocabulary app: add words, get AI-assisted definitions, and review them as flashcards. It installs to your phone's home screen as a Progressive Web App (PWA).
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Add words** with a term, definition and optional example
+- **Generate with AI:** Claude drafts the definition and example, which you can edit before saving
+- **Flashcard review:** shuffled cards that flip on tap
+- **Track progress:** mark words "Still learning" or "Known"; known words are hidden unless you choose to review them
+- **Delete words** you no longer need
+- **Installable** on your home screen
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React and React Router
+- Vite
+- vite-plugin-pwa
+- Oxlint
 
-## Expanding the Oxlint configuration
+This repository contains the **front end only**. It needs a separate backend API for storing words and generating definitions.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Getting started
+
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Start the backend first, so the app has an API to talk to.
+
+## Configuration
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `VITE_API_URL` | Base URL of the backend API | `http://localhost:3000` |
+
+Vite reads this at build time, so set it in your hosting provider before building.
+
+## API the app expects
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/words` | List words |
+| `POST` | `/words` | Add a word |
+| `PATCH` | `/words/:id` | Update a word's status |
+| `DELETE` | `/words/:id` | Delete a word |
+| `POST` | `/define` | Generate a definition and example for a term |
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run Oxlint |
