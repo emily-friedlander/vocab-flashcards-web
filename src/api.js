@@ -1,10 +1,28 @@
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
+const PASSWORD_KEY = 'vocab-password';
+
+export function getPassword() {
+  return localStorage.getItem(PASSWORD_KEY) || '';
+}
+
+export function setPassword(password) {
+  localStorage.setItem(PASSWORD_KEY, password);
+}
+
 async function request(path, options) {
   const res = await fetch(`${API_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${getPassword()}`,
+    },
     ...options,
   });
+
+  if (res.status === 401) {
+    setPassword('');
+    window.location.reload();
+  }
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));

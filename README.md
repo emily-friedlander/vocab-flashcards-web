@@ -28,7 +28,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Start the backend first, so the app has an API to talk to.
+Start the backend (`vocab-flashcards-api`) first. The app asks for its password (`APP_PASSWORD`) and remembers it on your device.
 
 ## Configuration
 
